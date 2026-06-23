@@ -17,19 +17,6 @@ const winPatterns = [
     [6, 7, 8],
 ];
 
-const resetGame = () => {
-    turn0 = true;
-    enableBoxs();
-    msgContainer.classList.add('hide');
-};
-
-const enableBoxs = () => {
-    for (let box of boxes) {
-        box.disabled = false;
-        box.innerText = "";
-    }
-};
-
 boxes.forEach((box) => {
     box.addEventListener('click', () => {
 
@@ -46,18 +33,6 @@ boxes.forEach((box) => {
     });
 });
 
-const disableBoxs = () => {
-    for (let box of boxes) {
-        box.disabled = true;
-    }
-};
-
-const showWinner = (winner) => {
-    msg.innerText = `Congratulations, winner is ${winner}`;
-    msgContainer.classList.remove('hide');
-    disableBoxs();
-};
-
 const checkWinner = () => {
     for ( let pattern of winPatterns){
         let pos1Val = boxes[pattern[0]].innerText;
@@ -70,6 +45,31 @@ const checkWinner = () => {
             }
         }
     }
+};
+
+const resetGame = () => {
+    turn0 = true;
+    enableBoxs();
+    msgContainer.classList.add('hide');
+};
+
+const enableBoxs = () => {
+    for (let box of boxes) {
+        box.disabled = false;
+        box.innerText = "";
+    }
+};
+
+const disableBoxs = () => {
+    for (let box of boxes) {
+        box.disabled = true;
+    }
+};
+
+const showWinner = (winner) => {
+    msg.innerText = `Congratulations, winner is ${winner}`;
+    msgContainer.classList.remove('hide');
+    disableBoxs();
 };
 
 newGameBtn.addEventListener('click', resetGame);
